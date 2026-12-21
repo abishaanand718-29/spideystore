@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPIDEY STORE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #080808;
+    color: white;
+}
+
+/* NAVBAR */
+header {
+    background: #111;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid red;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: red;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+}
+
+nav a:hover {
+    color: red;
+}
+
+/* HERO */
+.hero {
+    min-height: 430px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, #080808, #180000);
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: red;
+}
+
+.hero p {
+    color: #ccc;
+    margin-bottom: 25px;
+    font-size: 17px;
+}
+
+.shop-btn {
+    background: red;
+    color: white;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.shop-btn:hover {
+    background: darkred;
+}
+
+.hero-icon {
+    font-size: 150px;
+    margin-left: auto;
+}
+
+/* PRODUCTS */
+.products {
+    padding: 60px 7%;
+    text-align: center;
+}
+
+.products h2 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.products h2 span {
+    color: red;
+}
+
+.search {
+    padding: 12px;
+    width: 80%;
+    max-width: 400px;
+    margin: 25px;
+    border: 1px solid red;
+    border-radius: 5px;
+    background: #171717;
+    color: white;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #151515;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: red;
+}
+
+.product-image {
+    height: 160px;
+    background: linear-gradient(135deg, #400000, #111);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 75px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.price {
+    color: red;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 12px;
+}
+
+.card button {
+    background: red;
+    color: white;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* CART */
+.cart {
+    text-align: center;
+    padding: 45px 20px;
+    background: #151515;
+    border-top: 2px solid red;
+}
+
+.cart h2 {
+    margin-bottom: 15px;
+}
+
+#cart-items {
+    margin: 15px;
+    line-height: 2;
+}
+
+.cart button {
+    background: #e00000;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* ABOUT */
+.about {
+    padding: 55px 10%;
+    text-align: center;
+}
+
+.about p {
+    color: #bbb;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+/* FOOTER */
+footer {
+    background: #111;
+    padding: 25px;
+    text-align: center;
+    color: #888;
+    border-top: 1px solid red;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-icon {
+        font-size: 70px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🕷 SPIDEY STORE</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#cart">Cart 🛒</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+
+    <div>
+        <h1>WELCOME TO <span>SPIDEY</span> STORE</h1>
+
+        <p>
+        Your Friendly Neighborhood Shopping Store!
+        Explore the latest collections and enjoy shopping.
+        </p>
+
+        <a href="#products">
+            <button class="shop-btn">SHOP NOW</button>
+        </a>
+    </div>
+
+    <div class="hero-icon">🕷️</div>
+
+</section>
+
+<section class="products" id="products">
+
+    <h2>OUR <span>PRODUCTS</span></h2>
+
+    <p>Find your favourite products here!</p>
+
+    <input
+    type="text"
+    class="search"
+    id="search"
+    placeholder="Search products..."
+    onkeyup="searchProducts()">
+
+    <div class="product-container" id="product-list">
+
+        <div class="card" data-name="Spider Hoodie">
+            <div class="product-image">🧥</div>
+            <h3>Spider Hoodie</h3>
+            <p>Stylish Red Hoodie</p>
+            <div class="price">₹999</div>
+            <button onclick="addToCart('Spider Hoodie',999)">
+            Add to Cart
+            </button>
+        </div>
+
+        <div class="card" data-name="Black Sneakers">
+            <div class="product-image">👟</div>
+            <h3>Black Sneakers</h3>
+            <p>Comfortable Shoes</p>
+            <div class="price">₹1499</div>
+            <button onclick="addToCart('Black Sneakers',1499)">
+            Add to Cart
+            </button>
+        </div>
+
+        <div class="card" data-name="Spider Watch">
+            <div class="product-image">⌚</div>
+            <h3>Spider Watch</h3>
+            <p>Premium Wrist Watch</p>
+            <div class="price">₹799</div>
+            <button onclick="addToCart('Spider Watch',799)">
+            Add to Cart
+            </button>
+        </div>
+
+        <div class="card" data-name="Red Backpack">
+            <div class="product-image">🎒</div>
+            <h3>Red Backpack</h3>
+            <p>Trendy College Bag</p>
+            <div class="price">₹1199</div>
+            <button onclick="addToCart('Red Backpack',1199)">
+            Add to Cart
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<section class="cart" id="cart">
+
+    <h2>🛒 YOUR SHOPPING CART</h2>
+
+    <p>Total Items: <span id="count">0</span></p>
+
+    <div id="cart-items">
+        Your cart is empty!
+    </div>
+
+    <h3>Total Price: ₹<span id="total">0</span></h3>
+
+    <br>
+
+    <button onclick="clearCart()">Clear Cart</button>
+
+</section>
+
+<section class="about" id="about">
+
+    <h2>ABOUT <span style="color:red">US</span></h2>
+
+    <p>
+    Welcome to Spidey Store! Our goal is to provide
+    stylish and quality products at affordable prices.
+    Explore our collection and enjoy a unique shopping
+    experience with us.
+    </p>
+
+</section>
+
+<footer>
+    <p>© 2026 SPIDEY STORE | All Rights Reserved</p>
+    <p>Designed with ❤️ by SPIDEY STORE</p>
+</footer>
+
+<script>
+
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+
+    cart.push({name, price});
+
+    total += price;
+
+    updateCart();
+
+    alert(name + " added to cart!");
+
+}
+
+function updateCart() {
+
+    document.getElementById("count").innerText =
+    cart.length;
+
+    document.getElementById("total").innerText =
+    total;
+
+    let output = "";
+
+    cart.forEach((item, index) => {
+
+        output += `
+        <p>
+        ${item.name} - ₹${item.price}
+        <button onclick="removeItem(${index})">
+        Remove
+        </button>
+        </p>
+        `;
+
+    });
+
+    document.getElementById("cart-items").innerHTML =
+    output || "Your cart is empty!";
+
+}
+
+function removeItem(index) {
+
+    total -= cart[index].price;
+
+    cart.splice(index, 1);
+
+    updateCart();
+
+}
+
+function clearCart() {
+
+    cart = [];
+    total = 0;
+
+    updateCart();
+
+}
+
+function searchProducts() {
+
+    let search = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+
+        let name = card.dataset.name.toLowerCase();
+
+        card.style.display =
+        name.includes(search) ? "block" : "none";
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
